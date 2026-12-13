@@ -85,7 +85,7 @@
     ajustes: $('social-boton-ajustes')
   };
 
-  boton.hidden = false;
+  boton.hidden = false; // engranaje dentro de la ventanita de Soporte
 
   var sesion = leerSesion();
   var CLAVE_BLOQUEO = 'shukito-social-bloqueo';

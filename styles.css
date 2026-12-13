@@ -252,3 +252,109 @@ button.btn-madera:focus-visible, .enlace:focus-visible { outline: 3px solid var(
   .selector-idioma { gap: 8px; }
   .selector-idioma .btn-madera { flex: 1; }
 }
+
+/* =========================================================
+   Portada nueva: tarjeta del juego, cartel "El juego" y pasos
+   (piezas de madera en assets: marco-tarjeta, boton-jugar,
+   boton-descargar, panel-texto)
+   ========================================================= */
+.portada { padding-bottom: 0; }
+.portada-centro { margin: 0 auto; max-width: 600px; }
+
+/* Tarjeta con marco de madera */
+.tarjeta-juego {
+  position: relative; isolation: isolate; max-width: 470px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  border: 60px solid transparent; border-image: url("assets/marco-tarjeta.webp") 150 / 60px / 0 stretch;
+  padding: 0 0 4px;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5));
+}
+.tarjeta-juego::before { /* fondo oscuro dentro del marco: se lee igual de día y de noche */
+  content: ""; position: absolute; inset: -26px; z-index: -1; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(48, 22, 8, .92), rgba(30, 12, 3, .94));
+}
+.tarjeta-juego-imagen { position: relative; width: 100%; margin-top: -8px; }
+.tarjeta-juego-imagen img {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  border: 3px solid #2a1206; box-shadow: 0 4px 10px rgba(0, 0, 0, .5);
+}
+.tarjeta-juego-titulo { font-size: clamp(26px, 7vw, 34px); color: var(--naranja); margin: 2px 0 0; }
+
+/* Botones hechos con las piezas */
+.btn-pieza {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; max-width: 360px; aspect-ratio: 760 / 169; margin: 0 auto;
+  background: center / 100% 100% no-repeat; text-decoration: none; font-weight: bold;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-pieza svg { width: 26px; height: 26px; flex: none; }
+.btn-jugar {
+  background-image: url("assets/boton-jugar.webp"); color: #3a1d0c; text-shadow: 0 1px 0 rgba(255, 245, 200, .7);
+  font-size: clamp(22px, 6vw, 26px); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45));
+  transition: transform .12s ease, filter .12s ease;
+}
+.btn-jugar:hover { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45)) brightness(1.08); }
+.btn-jugar:active { transform: translateY(2px) scale(.98); }
+.btn-jugar:focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; border-radius: 40px; }
+.btn-descargar {
+  background-image: url("assets/boton-descargar.webp"); color: var(--crema); font-size: clamp(16px, 4.6vw, 19px);
+  cursor: not-allowed; opacity: .78; filter: saturate(.75) drop-shadow(0 4px 6px rgba(0, 0, 0, .4));
+}
+.etiqueta-pronto { position: absolute; top: 4%; right: 8%; margin: 0; font-size: 11px; padding: 1px 9px; }
+.tarjeta-juego-nota { margin: 0; font-size: 15px; color: var(--crema-suave); }
+
+/* Cartel de madera para textos */
+.cartel-texto {
+  position: relative; max-width: 720px; margin: 0 auto; text-align: center;
+  border: 34px solid transparent; border-image: url("assets/panel-texto.webp") 75 fill / 34px / 0 stretch;
+  padding: 2px 10px 6px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45));
+}
+.cartel-texto h2 { font-size: clamp(26px, 6vw, 36px); color: var(--naranja); margin-bottom: 6px; }
+.cartel-texto p { margin: 0; font-size: clamp(16px, 4.3vw, 20px); }
+
+/* Pasos de "Cómo se juega" */
+.pasos { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; gap: 10px; }
+.paso { display: flex; align-items: center; gap: 12px; text-align: left; border-width: 26px; border-image-width: 26px; padding: 0 6px 2px; }
+.paso p { font-size: clamp(15px, 4.1vw, 19px); }
+.paso-num {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg, #ffd23a, #f59a12); color: #3a1d0c; font-weight: bold; font-size: 20px;
+  text-shadow: none; border: 2px solid #3a1d0c; box-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+}
+
+@media (min-width: 900px) {
+  .pasos { grid-template-columns: 1fr 1fr; max-width: 960px; }
+}
+@media (max-width: 600px) {
+  .tarjeta-juego { border-width: 44px; border-image-width: 44px; gap: 10px; }
+  .tarjeta-juego::before { inset: -19px; }
+  .tarjeta-juego-imagen { margin-top: -6px; }
+  .cartel-texto { border-width: 26px; border-image-width: 26px; padding: 0 4px 4px; }
+}
+
+/* Soporte: icono pequeño en el pie, al lado de "Privacidad del chat Social" */
+.pie-par { display: inline-flex; align-items: center; gap: 8px; }
+.btn-soporte {
+  flex: none; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 2px solid #2a1206; color: var(--crema);
+  background: linear-gradient(180deg, #b06a36, #6b3516 62%, #86441d);
+  box-shadow: inset 0 0 0 2px rgba(255, 190, 110, .3), 0 3px 5px rgba(0, 0, 0, .45);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-soporte svg { width: 19px; height: 19px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .6)); }
+.btn-soporte:hover { filter: brightness(1.15); }
+.btn-soporte:active { transform: translateY(1px); }
+.btn-soporte:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+
+/* Ventanita de Soporte (usa el fondo oscuro de la ventana de privacidad) */
+.ventana-soporte-panel { max-width: 620px; width: 100%; text-align: center; display: grid; justify-items: center; gap: 10px; }
+.ventana-soporte-panel h2 { margin: 0; }
+.ventana-soporte-icono {
+  width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: var(--crema);
+  background: rgba(20, 8, 2, .55); border: 3px solid var(--madera);
+}
+.ventana-soporte-icono svg { width: 32px; height: 32px; }
+.ventana-soporte-botones { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.ventana-soporte-botones .btn-madera { margin: 0; }
+.btn-engranaje { position: relative; padding-left: 14px; padding-right: 14px; }
+.btn-engranaje svg { width: 26px; height: 26px; }

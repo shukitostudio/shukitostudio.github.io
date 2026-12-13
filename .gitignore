@@ -3,3 +3,7 @@ social-worker/node_modules/
 social-worker/.wrangler/
 social-worker/.dev.vars
 .dev.vars
+
+# Paquete original del juego (ya copiado a juego/): no se sube
+paquete_pagina/
+paquete_pagina.zip

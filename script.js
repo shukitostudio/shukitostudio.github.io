@@ -99,5 +99,25 @@
     logo.src = 'assets/logo.webp';
   }
 
+  /* ---------- Ventanita de Soporte ("Próximamente") ---------- */
+  var ventanaSoporte = document.getElementById('ventana-soporte');
+  var botonSoporte = document.getElementById('btn-soporte');
+  function cerrarSoporte(devolverFoco) {
+    if (ventanaSoporte.hidden) return;
+    ventanaSoporte.hidden = true;
+    if (devolverFoco) botonSoporte.focus();
+  }
+  if (ventanaSoporte && botonSoporte) {
+    botonSoporte.addEventListener('click', function () {
+      ventanaSoporte.hidden = false;
+      document.getElementById('soporte-volver').focus();
+    });
+    document.getElementById('soporte-volver').addEventListener('click', function () { cerrarSoporte(true); });
+    ventanaSoporte.addEventListener('click', function (e) { if (e.target === ventanaSoporte) cerrarSoporte(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarSoporte(true); });
+    // El engranaje abre el chat Social (social.js): la ventanita se cierra antes.
+    document.getElementById('btn-social').addEventListener('click', function () { cerrarSoporte(false); });
+  }
+
   aplicarIdioma();
 })();

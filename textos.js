@@ -3,13 +3,23 @@
 const TEXTOS = {
   es: {
     metaTitulo: "Shukito Studio – El zorro y las gallinas",
-    metaDescripcion: "El zorro y las gallinas es un juego de estrategia por turnos para jugar en familia. Próximamente en Google Play.",
+    metaDescripcion: "El zorro y las gallinas es un juego de estrategia por turnos para jugar en familia. Juégalo gratis en tu navegador.",
 
     portadaFrase: "Un juego de estrategia para jugar en familia",
     botonPlay: "Próximamente en Google Play",
 
     queEsTitulo: "El juego",
-    queEsTexto: "El zorro y las gallinas es un juego de estrategia por turnos. Los zorros intentan atrapar gallinas y las gallinas se organizan para llegar al gallinero y bloquear a los zorros. Fácil de aprender, difícil de dominar.",
+    queEsTexto: "Un juego de estrategia por turnos en un tablero en forma de cruz: 20 gallinas contra 2 zorros. Los zorros capturan saltando por encima de las gallinas. Las gallinas ganan si llenan el gallinero o dejan a los zorros sin poder moverse.",
+    juegoTitulo: "El zorro y las gallinas",
+    juegoImagenAlt: "Tablero del juego con 20 gallinas y 2 zorros",
+    botonJugar: "Jugar ahora",
+    botonDescargar: "Descargar para Android",
+    proximamente: "Próximamente",
+    juegoNota: "Instalación fácil, sin publicidad",
+    paso1: "Toca «Jugar ahora» y elige un modo: contra la IA o con otra persona.",
+    paso2: "Por turnos, mueve una pieza por las líneas del tablero a un punto libre.",
+    paso3: "Zorros: salta sobre una gallina hasta un punto vacío para capturarla.",
+    paso4: "Gallinas: llena el gallinero o encierra a los zorros para ganar.",
 
     comoTitulo: "Cómo se juega",
     como1Titulo: "Contra la IA",
@@ -50,7 +60,10 @@ const TEXTOS = {
     gallinaAlt: "Una gallina sorprendida",
 
     // Chat Social (solo invitados)
-    socialBoton: "Social",
+    socialBoton: "Ajustes",
+    soporteBoton: "Soporte",
+    soporteProximamente: "Próximamente: Soporte",
+    soporteVolver: "Volver a la página",
     socialTitulo: "Social",
     socialCerrar: "Cerrar el chat",
     socialSalir: "Cerrar sesión",
@@ -134,7 +147,7 @@ const TEXTOS = {
     socialEstadoPista: "¿Qué estás haciendo?",
     socialGuardar: "Guardar",
     socialCancelar: "Cancelar",
-    socialIntro: "Chat privado para invitados. Necesitas la clave del grupo que te dimos.",
+    socialIntro: "Espacio solo para testers invitados. Para entrar necesitas la clave que te da Shukito Studio.",
     socialModoNuevo: "Crear usuario",
     socialModoEntrar: "Ya tengo usuario",
     socialNombre: "Nombre de usuario",
@@ -387,13 +400,23 @@ const TEXTOS = {
 
   en: {
     metaTitulo: "Shukito Studio – The Fox and the Hens",
-    metaDescripcion: "The Fox and the Hens is a turn-based strategy game for the whole family. Coming soon to Google Play.",
+    metaDescripcion: "The Fox and the Hens is a turn-based strategy game for the whole family. Play it free in your browser.",
 
     portadaFrase: "A strategy game for the whole family",
     botonPlay: "Coming soon to Google Play",
 
     queEsTitulo: "The game",
-    queEsTexto: "The Fox and the Hens is a turn-based strategy game. The foxes try to catch hens, and the hens work together to fill the henhouse and trap the foxes. Easy to learn, hard to master.",
+    queEsTexto: "A turn-based strategy game on a cross-shaped board: 20 hens against 2 foxes. The foxes capture by jumping over the hens. The hens win by filling the henhouse or leaving the foxes with no moves.",
+    juegoTitulo: "The Fox and the Hens",
+    juegoImagenAlt: "Game board with 20 hens and 2 foxes",
+    botonJugar: "Play now",
+    botonDescargar: "Download for Android",
+    proximamente: "Coming soon",
+    juegoNota: "Easy install, no ads",
+    paso1: "Tap “Play now” and pick a mode: against the AI or with another person.",
+    paso2: "Take turns moving one piece along the board lines to a free spot.",
+    paso3: "Foxes: jump over a hen to an empty spot to capture it.",
+    paso4: "Hens: fill the henhouse or trap the foxes to win.",
 
     comoTitulo: "How to play",
     como1Titulo: "Vs. the AI",
@@ -434,7 +457,10 @@ const TEXTOS = {
     gallinaAlt: "A surprised hen",
 
     // Social chat (guests only)
-    socialBoton: "Social",
+    socialBoton: "Settings",
+    soporteBoton: "Support",
+    soporteProximamente: "Coming soon: Support",
+    soporteVolver: "Back to the page",
     socialTitulo: "Social",
     socialCerrar: "Close chat",
     socialSalir: "Log out",
@@ -518,7 +544,7 @@ const TEXTOS = {
     socialEstadoPista: "What are you up to?",
     socialGuardar: "Save",
     socialCancelar: "Cancel",
-    socialIntro: "Private chat for guests. You need the group password we gave you.",
+    socialIntro: "A space for invited testers only. To enter, you need the password provided by Shukito Studio.",
     socialModoNuevo: "Create user",
     socialModoEntrar: "I have a user",
     socialNombre: "Username",

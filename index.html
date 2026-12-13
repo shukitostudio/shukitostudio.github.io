@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shukito Studio – El zorro y las gallinas</title>
-  <meta name="description" content="El zorro y las gallinas es un juego de estrategia por turnos para jugar en familia. Próximamente en Google Play.">
+  <meta name="description" content="El zorro y las gallinas es un juego de estrategia por turnos para jugar en familia. Juégalo gratis en tu navegador.">
   <meta name="theme-color" content="#14193a">
 
   <!-- Redes sociales. Imagen para compartir: dirección completa. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shukito Studio">
   <meta property="og:title" content="Shukito Studio – El zorro y las gallinas">
-  <meta property="og:description" content="Un juego de estrategia para jugar en familia. Próximamente en Google Play.">
+  <meta property="og:description" content="Un juego de estrategia para jugar en familia. Juégalo gratis en tu navegador.">
   <meta property="og:image" content="https://shukitostudio.github.io/assets/og.jpg">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shukito Studio – El zorro y las gallinas">
-  <meta name="twitter:description" content="Un juego de estrategia para jugar en familia. Próximamente en Google Play.">
+  <meta name="twitter:description" content="Un juego de estrategia para jugar en familia. Juégalo gratis en tu navegador.">
   <meta name="twitter:image" content="https://shukitostudio.github.io/assets/og.jpg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238a4a22'/%3E%3Cpath d='M12 14l14 10h12l14-10-3 24-17 14-17-14z' fill='%23f2792b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="stylesheet" href="social.css?v=9">
 </head>
 <body>
@@ -35,106 +35,55 @@
   </div>
 
   <main>
-    <!-- 1. Portada -->
+    <!-- 1. Portada: logo y frase -->
     <header class="portada">
-      <div class="portada-grid">
-        <img class="animal gallina" src="assets/gallina.webp" data-alt="gallinaAlt" alt="" width="700" height="573">
-        <div class="portada-centro">
-          <div class="cartel-logo">
-            <img id="logo-img" data-alt="logoAlt" alt="">
-            <h1 class="logo-texto">Shukito Studio</h1>
-          </div>
-          <p class="frase" data-i="portadaFrase"></p>
-          <span class="btn-madera btn-play" role="button" aria-disabled="true" tabindex="-1">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
-            <span data-i="botonPlay"></span>
-          </span>
-          <button type="button" id="btn-social" class="btn-madera btn-chico btn-social" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="currentColor"/></svg>
-            <span data-i="socialBoton"></span>
-            <span id="social-asterisco-portada" class="social-asterisco-portada" aria-hidden="true" hidden>*</span>
-          </button>
+      <div class="portada-centro">
+        <div class="cartel-logo">
+          <img id="logo-img" data-alt="logoAlt" alt="">
+          <h1 class="logo-texto">Shukito Studio</h1>
         </div>
-        <img class="animal zorro" src="assets/zorro.webp" data-alt="zorroAlt" alt="" width="800" height="528">
+        <p class="frase" data-i="portadaFrase"></p>
       </div>
     </header>
 
-    <!-- 2. Qué es el juego -->
+    <!-- 2. Tarjeta del juego -->
     <section class="seccion">
-      <div class="panel panel-ancho">
+      <article class="tarjeta-juego">
+        <div class="tarjeta-juego-imagen">
+          <img src="assets/juego-tablero.webp" data-alt="juegoImagenAlt" alt="" width="390" height="460">
+        </div>
+        <h2 class="tarjeta-juego-titulo" data-i="juegoTitulo"></h2>
+        <a class="btn-pieza btn-jugar" href="juego/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+          <span data-i="botonJugar"></span>
+        </a>
+        <!-- Cuando exista el APK: cambiar este span por <a class="btn-pieza btn-descargar" href="ENLACE-DEL-APK"> y quitar la etiqueta -->
+        <span class="btn-pieza btn-descargar" role="link" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="botonDescargar"></span>
+          <span class="etiqueta etiqueta-pronto" data-i="proximamente"></span>
+        </span>
+        <p class="tarjeta-juego-nota" data-i="juegoNota"></p>
+      </article>
+    </section>
+
+    <!-- 3. El juego -->
+    <section class="seccion">
+      <div class="cartel-texto">
         <h2 data-i="queEsTitulo"></h2>
-        <p class="texto-largo" data-i="queEsTexto"></p>
+        <p data-i="queEsTexto"></p>
       </div>
     </section>
 
-    <!-- 3. Cómo se juega -->
+    <!-- 4. Cómo se juega -->
     <section class="seccion">
       <h2 class="titulo-suelto"><span data-i="comoTitulo"></span></h2>
-      <div class="tarjetas cuatro">
-        <article class="tarjeta">
-          <div class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="5"/><path d="M24 14V8"/><circle cx="24" cy="7" r="2"/><circle cx="18" cy="24" r="2.6" class="rel"/><circle cx="30" cy="24" r="2.6" class="rel"/><path d="M18 31h12"/><path d="M6 24v4M42 24v4"/></svg></div>
-          <h3 data-i="como1Titulo"></h3>
-          <p data-i="como1Texto"></p>
-        </article>
-        <article class="tarjeta">
-          <div class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="36" rx="4"/><path d="M21 37h6"/><path d="M5 20c2-3 2-6 0-9M43 20c-2-3-2-6 0-9"/><path d="M8 28l5-4M40 28l-5-4"/></svg></div>
-          <h3 data-i="como2Titulo"></h3>
-          <p data-i="como2Texto"></p>
-        </article>
-        <article class="tarjeta">
-          <div class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19c10-9 26-9 36 0"/><path d="M12 26c7-6 17-6 24 0"/><path d="M18 33c4-3 8-3 12 0"/><circle cx="24" cy="39" r="2.4" class="rel"/></svg></div>
-          <h3 data-i="como3Titulo"></h3>
-          <p data-i="como3Texto"></p>
-        </article>
-        <article class="tarjeta">
-          <div class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M8 24h32"/><path d="M24 8c-7 8-7 24 0 32M24 8c7 8 7 24 0 32"/></svg></div>
-          <span class="etiqueta" data-i="como4Etiqueta"></span>
-          <h3 data-i="como4Titulo"></h3>
-          <p data-i="como4Texto"></p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. Capturas -->
-    <section class="seccion">
-      <h2 class="titulo-suelto"><span data-i="capturasTitulo"></span></h2>
-      <div class="capturas">
-        <figure class="telefono"><img data-captura="1" data-alt="captura1Alt" src="assets/captura1-es.webp" alt="" width="540" height="1200" loading="lazy"></figure>
-        <figure class="telefono"><img data-captura="2" data-alt="captura2Alt" src="assets/captura2-es.webp" alt="" width="540" height="1200" loading="lazy"></figure>
-        <figure class="telefono"><img data-captura="3" data-alt="captura3Alt" src="assets/captura3-es.webp" alt="" width="540" height="1200" loading="lazy"></figure>
-        <figure class="telefono"><img data-captura="4" data-alt="captura4Alt" src="assets/captura4-es.webp" alt="" width="540" height="1200" loading="lazy"></figure>
-        <figure class="telefono"><img data-captura="5" data-alt="captura5Alt" src="assets/captura5-es.webp" alt="" width="540" height="1200" loading="lazy"></figure>
-      </div>
-    </section>
-
-    <!-- 5. Por qué es distinto -->
-    <section class="seccion">
-      <h2 class="titulo-suelto"><span data-i="distintoTitulo"></span></h2>
-      <div class="tarjetas tres">
-        <article class="tarjeta">
-          <div class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="34" height="24" rx="4"/><path d="M13 30l22-12"/><path d="M13 18h6M29 30h6"/></svg></div>
-          <h3 data-i="distinto1Titulo"></h3>
-          <p data-i="distinto1Texto"></p>
-        </article>
-        <article class="tarjeta">
-          <div class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="14" r="5"/><circle cx="33" cy="16" r="4"/><circle cx="24" cy="29" r="3.6"/><path d="M7 38v-5a9 9 0 0 1 18 0v5"/><path d="M27 38v-3a7 7 0 0 1 14 0v3"/></svg></div>
-          <h3 data-i="distinto2Titulo"></h3>
-          <p data-i="distinto2Texto"></p>
-        </article>
-        <article class="tarjeta">
-          <div class="icono"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M15 19l4-2v14"/><path d="M26 19.5a3.5 3.5 0 0 1 7 0v9a3.5 3.5 0 0 1-7 0z"/><path d="M33 30l4 4" opacity="0"/></svg></div>
-          <h3 data-i="distinto3Titulo"></h3>
-          <p data-i="distinto3Texto"></p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 6. Sobre Shukito Studio -->
-    <section class="seccion">
-      <div class="panel panel-ancho">
-        <h2 data-i="sobreTitulo"></h2>
-        <p class="texto-largo" data-i="sobreTexto"></p>
-      </div>
+      <ol class="pasos">
+        <li class="cartel-texto paso"><span class="paso-num">1</span><p data-i="paso1"></p></li>
+        <li class="cartel-texto paso"><span class="paso-num">2</span><p data-i="paso2"></p></li>
+        <li class="cartel-texto paso"><span class="paso-num">3</span><p data-i="paso3"></p></li>
+        <li class="cartel-texto paso"><span class="paso-num">4</span><p data-i="paso4"></p></li>
+      </ol>
     </section>
   </main>
 
@@ -147,7 +96,13 @@
       </div>
       <div class="pie-fila">
         <a class="enlace" href="https://shukitostudio.github.io/zorro-privacidad/" target="_blank" rel="noopener" data-i="piePrivacidad"></a>
-        <a class="enlace" href="#privacidad-social" data-abrir-privacidad data-i="piePrivacidadSocial"></a>
+        <span class="pie-par">
+          <a class="enlace" href="#privacidad-social" data-abrir-privacidad data-i="piePrivacidadSocial"></a>
+          <!-- Soporte: icono pequeño que abre la ventanita "Próximamente" -->
+          <button type="button" id="btn-soporte" class="btn-soporte" data-i-label="soporteBoton" aria-label="Soporte" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="3" y="13" width="5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="8" rx="2" fill="currentColor"/></svg>
+          </button>
+        </span>
       </div>
       <div class="pie-controles">
         <button type="button" id="btn-tema" class="btn-madera btn-chico" aria-pressed="false">
@@ -724,6 +679,25 @@
     </div>
   </div>
 
+  <!-- Ventanita de Soporte: "Próximamente". El chat Social queda detrás del engranaje -->
+  <div id="ventana-soporte" class="social-priv ventana-soporte" role="dialog" aria-modal="true" aria-labelledby="soporte-titulo" hidden>
+    <div class="panel ventana-soporte-panel">
+      <span class="ventana-soporte-icono" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="3" y="13" width="5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="8" rx="2" fill="currentColor"/></svg></span>
+      <h2 id="soporte-titulo" data-i="soporteProximamente"></h2>
+      <div class="ventana-soporte-botones">
+        <button type="button" id="soporte-volver" class="btn-madera btn-chico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="soporteVolver"></span>
+        </button>
+        <!-- Engranaje: abre el chat Social (social.js lo muestra solo si el chat está encendido) -->
+        <button type="button" id="btn-social" class="btn-madera btn-chico btn-social btn-engranaje" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.8c.1.6.1 1.2 0 1.8l2 1.8-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.8a5.6 5.6 0 0 1 0-1.8l-2-1.8 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" transform="translate(0 1)"/></svg>
+          <span id="social-asterisco-portada" class="social-asterisco-portada" aria-hidden="true" hidden>*</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Privacidad del chat Social -->
   <div id="privacidad-social" class="social-priv" role="dialog" aria-modal="true" aria-labelledby="priv-titulo" hidden>
     <div class="panel social-priv-panel">
@@ -746,10 +720,10 @@
     </div>
   </div>
 
-  <script src="textos.js?v=9"></script>
-  <script src="script.js"></script>
+  <script src="textos.js?v=12"></script>
+  <script src="script.js?v=2"></script>
   <script src="social-avatares.js?v=2"></script>
   <script src="social-medios.js?v=4"></script>
-  <script src="social.js?v=12"></script>
+  <script src="social.js?v=15"></script>
 </body>
 </html>
