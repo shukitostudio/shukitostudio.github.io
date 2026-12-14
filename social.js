@@ -100,6 +100,7 @@
   var panel = null;           // null, 'chats' o 'contactos'
   var horas = 24;
   var abierto = false;
+  var enPortada = false;      // se ve la pantalla "Vacío" del engranaje (el logo lleva a la entrada)
   var ultimoAvisoEscribe = 0;
   var ultimoEnvio = 0;
   var modo = 'nuevo';         // 'nuevo' (crear usuario) o 'entrar' (ya tengo usuario)
@@ -269,6 +270,13 @@
     raiz.hidden = false;
     document.documentElement.classList.add('social-abierto');
     iphoneAjustar();
+    // El engranaje abre primero la pantalla "Vacío": solo el logo del mono lleva a la entrada del chat.
+    enPortada = true;
+    mostrarPortada();
+  }
+  function entrarDesdeLogo() {
+    if (!abierto || !enPortada) return;
+    enPortada = false;
     if (sesion && bloqueado) { mostrarCandado(); conectar(); }
     else if (sesion) { mostrarChat(); abrirPanel('chats'); conectar(); actualizarAsterisco(); } // se abre en el menú principal
     else { mostrarEntrar(errorPendiente); errorPendiente = ''; }
@@ -276,6 +284,7 @@
   function cerrar(desdeAtras) {
     if (!abierto) return;
     abierto = false;
+    enPortada = false;
     cerrarMenu(false);
     cerrarVentanaAvatar();
     cerrarVentanaAdmin();
@@ -304,6 +313,7 @@
     boton.focus();
   }
   boton.addEventListener('click', abrir);
+  document.querySelector('#social .social-logo').addEventListener('click', entrarDesdeLogo);
   // La X es una salida de emergencia: cierra el chat, cierra la sesión en este teléfono y borra de la
   // pantalla todo lo que se veía. Para volver hay que entrar otra vez con el PIN y la clave del grupo.
   // La X es una salida de emergencia: vuelve a la página principal y borra de la pantalla lo que se veía.
@@ -346,6 +356,16 @@
     $('social-candado-error').textContent = '';
     $('social-candado-entrar').disabled = false;
     setTimeout(function () { if (!candado.hidden) $('social-candado-pin').focus(); }, 50);
+  }
+  // Pantalla "Vacío" al abrir: la misma del PIN equivocado.
+  function mostrarPortada() {
+    formEntrar.hidden = true;
+    chat.hidden = true;
+    barraPerfil.hidden = true;
+    candado.hidden = true;
+    falso.hidden = false;
+    estadoTxt.textContent = '';
+    ponerVista();
   }
   function mostrarFalso() {
     clearTimeout(esperaCandado);
@@ -545,7 +565,7 @@
     lista.textContent = '';
     actualizarAsterisco();
     // Si el chat está cerrado, el aviso se muestra al abrirlo.
-    if (abierto) mostrarEntrar(error); else errorPendiente = error || '';
+    if (abierto && !enPortada) mostrarEntrar(error); else errorPendiente = error || '';
   }
 
   /* ---------- Barra de perfil ---------- */
