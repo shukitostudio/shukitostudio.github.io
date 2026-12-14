@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
@@ -89,22 +89,12 @@ body {
 	text-align: center;
 	z-index: 1;
 }
-
-/* Shukito: enlace discreto para volver a la página */
-#volver-pagina {
-	position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 2;
-	display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%;
-	background: rgba(20, 10, 4, .45); color: rgba(255, 243, 214, .8); text-decoration: none;
-	font: bold 18px/1 Arial, sans-serif; -webkit-tap-highlight-color: transparent;
-}
-#volver-pagina:hover, #volver-pagina:focus-visible { background: rgba(20, 10, 4, .75); color: #fff3d6; }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
 	</head>
 	<body>
-		<a id="volver-pagina" href="../" title="Shukito Studio" aria-label="Shukito Studio">&#8962;</a>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -121,7 +111,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17220108,"index.wasm":38550519},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17229072,"index.wasm":38550519},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
